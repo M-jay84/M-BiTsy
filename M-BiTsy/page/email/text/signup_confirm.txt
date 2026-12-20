@@ -1,0 +1,4 @@
+Your account at %sitename% has been created.
+
+Confirm your email by opening this link:
+%siteurl%/authorise/signupemail/%id%/%secret%

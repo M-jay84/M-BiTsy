@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    Options -MultiViews -Indexes
+    RewriteEngine On
+
+    # -------------------------------------------------
+    # 1. Block direct access to sensitive folders
+    #    (everything under Backend, page, and most of storage)
+    #    Exception: storage/theme/ is allowed
+    # -------------------------------------------------
+    RewriteRule ^Backend(/|$) - [F,L]
+    RewriteRule ^page(/|$) - [F,L]
+    RewriteRule ^storage/(attachments|avatars|cache|images|language|logs|nfos|tmdb|torrents)(/|$) - [F,L]
+
+    # Optional but recommended: block hidden files/folders
+    RewriteRule (^|/)\. - [F,L]
+
+    # -------------------------------------------------
+    # 2. Front controller (everything else goes to index.php)
+    # -------------------------------------------------
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+</IfModule>

@@ -1,0 +1,13 @@
+You have requested that your user profile on %sitename%
+(username: %usersname%) be updated to use this email address: %newemail%
+
+If you did not request this change, please ignore this email.
+The request was made from IP address: %usersip%
+
+Please do not reply to this message.
+
+To complete the update of your profile, open this link:
+%siteurl%/profilechange/confirmemail/%usersid%/%userssecret%/%obemail%
+
+Your new email address will appear in your profile after you confirm.
+Otherwise your profile will remain unchanged.

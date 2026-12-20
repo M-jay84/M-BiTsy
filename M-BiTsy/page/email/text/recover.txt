@@ -1,0 +1,9 @@
+Password recovery for %sitename%
+
+Username: %username%
+Request IP: %usersip%
+
+Open this link to reset your password:
+%siteurl%/recover/confirm/%usersid%/%userssecret%
+
+If you did not request this, ignore this email.

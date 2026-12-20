@@ -1,0 +1,12 @@
+Your account on %sitename% was marked as inactive and may be deleted within a few days.
+
+If you want to remain a member, log in and use the site (for example download a torrent).
+
+Username:           %username%
+Account created:    %added%
+Last visit:         %last_access%
+
+Login:              %siteurl%/authorise/login
+Password recovery:  %siteurl%/recover/view
+
+Please do not reply to this message.

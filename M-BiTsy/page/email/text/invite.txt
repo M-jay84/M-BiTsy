@@ -1,0 +1,21 @@
+You have been invited to %sitename% by %username%.
+They specified this address (%email%) as your email.
+
+If you do not know this person, please ignore this email.
+Please do not reply to this message.
+
+Message:
+-------------------------------------------------------------------------------
+%mess%
+-------------------------------------------------------------------------------
+
+This is a private site. Read the rules before registering:
+%siteurl%/rule/view
+
+To accept the invitation and create your account, open this link:
+%siteurl%/authorise/signup/%id%/%secret%
+
+After you complete signup you can use your new account. If you do not,
+the invite/account may be removed after a few days.
+
+We urge you to read the RULES before you start using %sitename%.
