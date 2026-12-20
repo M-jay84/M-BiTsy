@@ -150,7 +150,7 @@ Clients should use the announce URL configured for your installation. The exact 
 
 For help, questions and community support, visit the support forum:
 
-[https://torrenttrader.uk](https://torrenttrader.uk)
+[https://mbitsy.com](https://mbitsy.com)
 
 ## Notes
 
