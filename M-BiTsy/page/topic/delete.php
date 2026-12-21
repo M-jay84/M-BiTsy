@@ -61,11 +61,12 @@ $forumId = (int) DB::run(
     [$topicId]
 )->fetchColumn();
 
+// Remove all topic attachments before deleting posts.
+AttachmentsHelper::deleteAll($topicId);
+
 DB::run('DELETE FROM forum_topics WHERE id = ?', [$topicId]);
 DB::run('DELETE FROM forum_posts WHERE topicid = ?', [$topicId]);
 DB::run('DELETE FROM forum_readposts WHERE topicid = ?', [$topicId]);
-
-AttachmentsHelper::deleteAll($topicId);
 
 redirect(
     $forumId > 0 ? 'topic/view/' . $forumId : 'forum/view',

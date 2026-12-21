@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 use Backend\Libs\Auth;
 use Backend\Libs\DB;
+use Backend\Libs\Helpers\AttachmentsHelper;
 
 if (!Auth::isStaff()) {
     redirect('home', __('No Permission'), 'info');
@@ -86,6 +87,8 @@ foreach ($forums as $row) {
 
     foreach ($topics as $arr) {
         $topicId = (int) $arr['id'];
+        // Remove topic attachments before deleting its posts.
+        AttachmentsHelper::deleteAll($topicId);
         DB::run('DELETE FROM forum_posts WHERE topicid = ?', [$topicId]);
         DB::run('DELETE FROM forum_readposts WHERE topicid = ?', [$topicId]);
     }

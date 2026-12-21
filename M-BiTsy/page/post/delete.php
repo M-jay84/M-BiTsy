@@ -84,11 +84,11 @@ if ($postCount <= 1) {
     redirect('post/view/' . $topicId, __('Forums Del Post Only Post'), 'info');
 }
 
-// Delete the post
-DB::run('DELETE FROM forum_posts WHERE id = ?', [$postId]);
+// Remove attachments belonging to this post.
+AttachmentsHelper::deleteAll($postId, true);
 
-// Clean up any attachments linked to this post/topic
-AttachmentsHelper::deleteAll($topicId, true);
+// Delete the post.
+DB::run('DELETE FROM forum_posts WHERE id = ?', [$postId]);
 
 // Update topic lastpost pointer
 $last = DB::run(
