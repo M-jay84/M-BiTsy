@@ -19,7 +19,7 @@ The project uses:
 - Plain HTML and CSS for the interface.
 - PDO for database access.
 - MySQL or MariaDB for data storage.
-- PHP 8.6 as the target version, with PHP 8.2 as the minimum requirement.
+- PHP 8.6 , with PHP 8.5 as the minimum requirement.
 
 There is no framework or Composer installation step required. Supporting code included with the project is supplied in the repository.
 
@@ -43,8 +43,8 @@ There is no framework or Composer installation step required. Supporting code in
 ## Requirements
 
 - A web server with URL rewriting enabled (Apache with `mod_rewrite` is supported by the supplied `.htaccess` files).
-- PHP 8.2 or newer. PHP 8.6 is the target version.
-- MySQL 8 or MariaDB 10 or newer.
+- PHP 8.6 (8.5 at least).
+- MySQL 8 or MariaDB 12.
 - PHP PDO and the PDO MySQL driver.
 - Write permissions for the application storage directories that need to create files, such as logs, cache, attachments and torrent storage.
 

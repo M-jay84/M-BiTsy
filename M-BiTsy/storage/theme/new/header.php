@@ -322,12 +322,12 @@ $warnings    = (int) ($user->warned ?? $user->modcomment_warns ?? 0);
 
                     <?php if ($isLoggedIn) : ?>
                         <div class="nav-center" aria-label="<?= e(__('Quick links')) ?>">
-                            <a href="<?= e(url('bonus/view')) ?>" class="nav-quick" title="<?= e(__('Uploaded')) ?>">
+                            <a class="nav-quick" title="<?= e(__('Uploaded')) ?>">
                                 <i class="fa fa-arrow-up"></i>
                                 <span class="nav-score"><?= e(mksize((int) $uploaded)) ?></span>
                             </a>
 
-                            <a href="<?= e(url('bonus/view')) ?>" class="nav-quick" title="<?= e(__('Downloaded')) ?>">
+                            <a class="nav-quick" title="<?= e(__('Downloaded')) ?>">
                                 <i class="fa fa-arrow-down"></i>
                                 <span class="nav-score">><?= e(mksize((int) $downloaded)) ?></span>
                             </a>

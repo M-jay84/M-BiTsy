@@ -69,10 +69,11 @@ class DB
             http_response_code(500);
 
             if (!empty($GLOBALS['MBITSY_ERROR_TESTING'])) {
-                exit(__('Database connection failed: %s', $e->getMessage()));
+                $message = $e->getMessage();
+                exit("Database connection failed: $message");
             }
 
-            exit(__('Database temporarily unavailable. Please try again later.'));
+            exit('Database temporarily unavailable. Please try again later.');
         }
 
         return self::$instance;

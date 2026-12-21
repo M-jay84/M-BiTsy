@@ -70,7 +70,7 @@ if ($admin->level === 'Administrator') {
     // ------------------------------------------------------------------
     // Collect data
     // ------------------------------------------------------------------
-    $phpVersionOk = version_compare(PHP_VERSION, '8.2.0', '>=');
+    $phpVersionOk = version_compare(PHP_VERSION, '8.6.1', '>=');
 
     // name => [loaded, description]
     $extensions = [
@@ -266,8 +266,8 @@ if ($admin->level === 'Administrator') {
                 </tr>
                 <tr>
                     <td width="35%">
-                        PHP ≥ 8.2<br>
-                        <small>Required minimum version</small>
+                        PHP ≥ 8.6<br>
+                        <small>Required minimum version 8.5</small>
                     </td>
                     <td>
                         <?= $phpVersionOk

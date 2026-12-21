@@ -32,8 +32,14 @@ $memused = $memtotal = '--';
 // -------------------------------------------------------------------------
 if (str_starts_with(strtoupper(PHP_OS), 'WIN')) {
     $outputTotal = $outputFree = [];
-    @exec('wmic ComputerSystem get TotalPhysicalMemory', $outputTotal);
-    @exec('wmic OS get FreePhysicalMemory', $outputFree);
+
+    // Only try exec if it is available
+    if (function_exists('exec')
+        && !in_array('exec', array_map('trim', explode(',', (string) ini_get('disable_functions'))), true)
+    ) {
+        @exec('wmic ComputerSystem get TotalPhysicalMemory', $outputTotal);
+        @exec('wmic OS get FreePhysicalMemory', $outputFree);
+    }
 
     $memoryTotal = 0.0;
     $memoryFree  = 0.0;
@@ -62,18 +68,59 @@ if (str_starts_with(strtoupper(PHP_OS), 'WIN')) {
 // Linux / Unix path
 // -------------------------------------------------------------------------
 } else {
-    // uptime line: "… up 3 days,  2:15,  4 users,  load average: 0.10, 0.05, 0.01"
-    $reguptime = (string) (@exec('uptime') ?: '');
+    // Load averages via pure PHP (no exec needed)
+    // Equivalent to the three numbers from the `uptime` command
+    if (function_exists('sys_getloadavg')) {
+        $loads = @sys_getloadavg();
+        if (is_array($loads) && count($loads) >= 3) {
+            $loadnow = number_format((float) $loads[0], 2);
+            $load5   = number_format((float) $loads[1], 2);
+            $load15  = number_format((float) $loads[2], 2);
+        }
+    }
 
-    if (
-        $reguptime !== ''
-        && preg_match('/up (.*), *(\d+) (users?), .*: (.*), (.*), (.*)/', $reguptime, $uptime)
+    // Uptime from /proc/uptime (seconds → human readable)
+    // "… up 3 days,  2:15,  4 users,  load average: 0.10, 0.05, 0.01"
+    $uptimeRaw = @file_get_contents('/proc/uptime');
+    if ($uptimeRaw !== false) {
+        $seconds = (int) floatval(explode(' ', $uptimeRaw)[0]);
+        $days    = intdiv($seconds, 86400);
+        $hours   = intdiv($seconds % 86400, 3600);
+        $mins    = intdiv($seconds % 3600, 60);
+
+        $parts = [];
+        if ($days > 0) {
+            $parts[] = $days . ' day' . ($days > 1 ? 's' : '');
+        }
+        if ($hours > 0) {
+            $parts[] = $hours . 'h';
+        }
+        if ($mins > 0 || empty($parts)) {
+            $parts[] = $mins . 'm';
+        }
+        $up = implode(', ', $parts);
+    }
+
+    // Users online – hard without exec, leave as NA
+    $usersOnline = 'NA';
+
+    // Fallback: try the classic uptime command only if exec is available
+    if ($up === '--'
+        && function_exists('exec')
+        && !in_array('exec', array_map('trim', explode(',', (string) ini_get('disable_functions'))), true)
     ) {
-        $up          = (string) preg_replace('/(\d\d):(\d\d)/', '\1h\2m', $uptime[1]);
-        $usersOnline = $uptime[2];
-        $loadnow     = trim($uptime[4]);
-        $load5       = trim($uptime[5]);
-        $load15      = trim($uptime[6]);
+        $reguptime = (string) (@exec('uptime') ?: '');
+
+        if (
+            $reguptime !== ''
+            && preg_match('/up (.*), *(\d+) (users?), .*: (.*), (.*), (.*)/', $reguptime, $uptime)
+        ) {
+            $up          = (string) preg_replace('/(\d\d):(\d\d)/', '\1h\2m', $uptime[1]);
+            $usersOnline = $uptime[2];
+            $loadnow     = trim($uptime[4]);
+            $load5       = trim($uptime[5]);
+            $load15      = trim($uptime[6]);
+        }
     }
 
     // Distro + kernel from /proc/version and optional lsb-release.
@@ -86,6 +133,12 @@ if (str_starts_with(strtoupper(PHP_OS), 'WIN')) {
         if (is_file('/etc/lsb-release')) {
             $lsb = (string) file_get_contents('/etc/lsb-release');
             if (preg_match('/DISTRIB_DESCRIPTION="(.*)"/', $lsb, $m)) {
+                $distro = $m[1];
+            }
+        } elseif (is_file('/etc/os-release')) {
+            // Modern fallback
+            $osr = (string) file_get_contents('/etc/os-release');
+            if (preg_match('/PRETTY_NAME="(.*)"/', $osr, $m)) {
                 $distro = $m[1];
             }
         }
