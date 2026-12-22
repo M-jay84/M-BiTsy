@@ -82,6 +82,9 @@ $warnings    = (int) ($user->warned ?? $user->modcomment_warns ?? 0);
     <meta name="description" content="<?= e(__('M-BiTsy is a feature packed and highly customisable PHP/PDO based BitTorrent tracker.')) ?>">
     <title><?= e($pageTitle) ?></title>
 
+    <link rel="icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>">
+
     <script src="https://kit.fontawesome.com/2da665f0cd.js" crossorigin="anonymous"></script>
     <link href="<?= e(url('storage/theme/new/default_style.css')) ?>" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/styles/atom-one-dark.min.css">
@@ -98,7 +101,7 @@ $warnings    = (int) ($user->warned ?? $user->modcomment_warns ?? 0);
                 <div class="sidebar-inner">
                     <div class="sidebar-header">
                         <a href="<?= e(url()) ?>" class="sidebar-brand">
-                            <img src="<?= e(url('storage/theme/default/images/misc/logo.webp')) ?>" alt="<?= e($siteName) ?>">
+                            <img src="<?= e(url('storage/theme/default/images/misc/logo.png')) ?>" alt="<?= e($siteName) ?>">
                             <div class="sidebar-brand-text">
                                 <h2><?= e($siteName) ?></h2>
                                 <p><?= e(__('Tracker')) ?></p>
@@ -305,7 +308,7 @@ $warnings    = (int) ($user->warned ?? $user->modcomment_warns ?? 0);
                         <?php endif; ?>
 
                         <a href="<?= e(url()) ?>" class="nav-brand-mobile">
-                            <img src="<?= e(url('storage/theme/default/images/misc/logo.webp')) ?>" alt="<?= e($siteName) ?>">
+                            <img src="<?= e(url('storage/theme/default/images/misc/logo.png')) ?>" alt="<?= e($siteName) ?>">
                         </a>
 
                         <?php if ($isLoggedIn) : ?>

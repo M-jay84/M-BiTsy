@@ -53,6 +53,10 @@ $siteName = (string) (CONFIG['SITENAME'] ?? 'Site');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="author" content="M-jay">
     <title><?= e($pageTitle) ?></title>
+    
+    <link rel="icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>">
+
     <script src="https://kit.fontawesome.com/2da665f0cd.js" crossorigin="anonymous"></script>
     <link href="<?= e(url('storage/theme/default/default_style.css')) ?>" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/styles/atom-one-dark.min.css">
@@ -329,7 +333,7 @@ $siteName = (string) (CONFIG['SITENAME'] ?? 'Site');
                 <i class="fa fa-bars"></i>
             </button>
             <a href="<?= e(url()) ?>" class="brand">
-                <img src="<?= e(url('storage/theme/default/images/misc/logo.webp')) ?>" alt="<?= e($siteName) ?>">
+                <img src="<?= e(url('storage/theme/default/images/misc/logo.pmg')) ?>" alt="<?= e($siteName) ?>">
             </a>
             <strong style="color:#60a5fa;margin-left:8px;"><a href="<?= e(url('admin/admincp')) ?>"><?= e(__('Admin')) ?></a></strong>
         </div>

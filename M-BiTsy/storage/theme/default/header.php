@@ -59,6 +59,9 @@ $viewTorrents = (string) ($user->view_torrents ?? $user->torrents ?? 'yes');
     <meta name="description" content="<?= e(__('M-BiTsy is a feature packed and highly customisable PHP/PDO based BitTorrent tracker.')) ?>">
     <title><?= e($pageTitle) ?></title>
 
+    <link rel="icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>" type="image/png">
+    <link rel="apple-touch-icon" href="<?= e(url('storage/theme/default/images/misc/icon.png')) ?>">
+
     <script src="https://kit.fontawesome.com/2da665f0cd.js" crossorigin="anonymous"></script>
     <link href="<?= e(url('storage/theme/default/default_style.css')) ?>" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.15.6/styles/atom-one-dark.min.css">
@@ -106,7 +109,7 @@ $viewTorrents = (string) ($user->view_torrents ?? $user->torrents ?? 'yes');
             </button>
 
             <a href="<?= e(url()) ?>" class="nav-brand">
-                <img src="<?= e(url('storage/theme/default/images/misc/logo.webp')) ?>" alt="<?= e($siteName) ?>">
+                <img src="<?= e(url('storage/theme/default/images/misc/logo.png')) ?>" alt="<?= e($siteName) ?>">
             </a>
 
             <?php if ($isLoggedIn) : ?>
